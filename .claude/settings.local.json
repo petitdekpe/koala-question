@@ -4,7 +4,11 @@
       "Bash(php:*)",
       "Bash(curl:*)",
       "Bash(find:*)",
-      "Bash(composer:*)"
+      "Bash(composer:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(cmd /c:*)",
+      "Bash(node server.js)"
     ],
     "deny": [],
     "ask": []

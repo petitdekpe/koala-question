@@ -1,0 +1,21 @@
+{
+  "name": "questions-quotidiennes",
+  "version": "1.0.0",
+  "description": "Application web de questions quotidiennes avec système d'authentification admin",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["questions", "quiz", "daily", "admin", "authentication"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^6.10.0"
+  }
+}

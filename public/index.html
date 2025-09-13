@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questions Quotidiennes 🤔</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .emoji-header {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .question-section {
+            display: none;
+        }
+
+        .question-display {
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .date-info {
+            background: rgba(118, 75, 162, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        label {
+            font-weight: bold;
+            color: #764ba2;
+            font-size: 1.1rem;
+        }
+
+        input[type="text"], input[type="password"], input[type="date"] {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        textarea {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 100px;
+            width: 100%;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        select {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .success {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .error {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+            color: white;
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .info {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+            color: white;
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .attempts {
+            font-size: 0.9em;
+            color: #764ba2;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .stats {
+            background: rgba(118, 75, 162, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-login {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .admin-dashboard {
+            display: none;
+        }
+
+        .question-list {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .question-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-item-date {
+            font-weight: bold;
+            color: #764ba2;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .question-item-text {
+            margin: 5px 0;
+        }
+
+        .question-item-answer {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .delete-btn {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            padding: 8px 15px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row input, .form-row select {
+            flex: 1;
+        }
+
+        .media-content {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .media-content audio, .media-content video {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        .nav-buttons {
+            margin-bottom: 30px;
+        }
+
+        .loading {
+            color: #764ba2;
+            font-size: 1.2em;
+        }
+
+        .toggle-admin {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(118, 75, 162, 0.8);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question-display {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-admin" onclick="toggleAdmin()">⚙️ Admin</button>
+    
+    <div class="container">
+        <div class="emoji-header">🤔 💭 🤔</div>
+        <h1>Questions Quotidiennes</h1>
+        
+        <div id="dateInfo" class="date-info"></div>
+        
+        <div class="nav-buttons">
+            <div class="button-group">
+                <button onclick="showQuestionSection()">💡 Question du Jour</button>
+                <button onclick="showAdminSection()">⚙️ Administration</button>
+            </div>
+        </div>
+
+        <!-- Question Section -->
+        <div id="questionSection" class="question-section">
+            <div id="loading" class="loading">Chargement...</div>
+            
+            <div id="questionContent" style="display: none;">
+                <div id="questionText" class="question-display"></div>
+                
+                <div id="answerForm" class="answer-form">
+                    <input type="text" id="answerInput" placeholder="Votre réponse...">
+                    <div class="button-group">
+                        <button onclick="submitAnswer()">💫 Répondre</button>
+                        <button onclick="quitQuestion()" style="background: linear-gradient(45deg, #6c757d, #5a6268);">❌ Abandonner</button>
+                    </div>
+                </div>
+                
+                <div id="attempts" class="attempts"></div>
+                <div id="messageContainer"></div>
+                <div id="mediaContent" class="media-content"></div>
+            </div>
+
+            <div class="stats">
+                <h3>📊 Statistiques d'aujourd'hui</h3>
+                <div id="statsContent">Chargement des statistiques...</div>
+            </div>
+        </div>
+
+        <!-- Admin Section -->
+        <div id="adminSection" class="admin-section">
+            <h2>Administration</h2>
+            
+            <div id="adminLogin" class="admin-login">
+                <div class="controls">
+                    <div class="input-group">
+                        <label>Nom d'utilisateur :</label>
+                        <input type="text" id="adminUsername" placeholder="Saisissez votre nom d'utilisateur">
+                    </div>
+                    <div class="input-group">
+                        <label>Mot de passe :</label>
+                        <input type="password" id="adminPassword" placeholder="Saisissez votre mot de passe">
+                    </div>
+                    <div class="button-group">
+                        <button onclick="adminLogin()">🔐 Se connecter</button>
+                    </div>
+                </div>
+                <div id="loginMessage"></div>
+            </div>
+            
+            <div id="adminDashboard" class="admin-dashboard">
+                <div class="date-info">
+                    Connecté en tant que: <span id="adminUser"></span>
+                    <button onclick="adminLogout()" class="delete-btn" style="float: right; margin: 0;">🚪 Déconnexion</button>
+                    <div style="clear: both;"></div>
+                </div>
+                
+                <h3>✨ Ajouter une Question</h3>
+                <form id="addQuestionForm" onsubmit="addQuestion(event)">
+                    <div class="controls">
+                        <div class="input-group">
+                            <label>Date :</label>
+                            <input type="date" id="questionDate" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Question :</label>
+                            <input type="text" id="questionInput" placeholder="Écrivez votre question..." required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Réponse correcte :</label>
+                            <input type="text" id="correctAnswer" placeholder="La réponse attendue..." required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Type de succès :</label>
+                            <select id="successType">
+                                <option value="text">💬 Message Texte</option>
+                                <option value="audio">🎵 Audio</option>
+                                <option value="video">🎥 Vidéo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>Message de succès :</label>
+                            <textarea id="successContent" placeholder="Message de félicitations ou lien vers un fichier audio/vidéo..."></textarea>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="submit">💾 Ajouter Question</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div id="adminMessage"></div>
+                
+                <h3>🔒 Changer le Mot de Passe</h3>
+                <form id="changePasswordForm" onsubmit="changePassword(event)">
+                    <div class="controls">
+                        <div class="input-group">
+                            <label>Mot de passe actuel :</label>
+                            <input type="password" id="currentPassword" placeholder="Mot de passe actuel" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Nouveau mot de passe :</label>
+                            <input type="password" id="newPassword" placeholder="Nouveau mot de passe" required>
+                        </div>
+                        <div class="button-group">
+                            <button type="submit">🔄 Modifier</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <div id="passwordMessage"></div>
+                
+                <div class="question-list">
+                    <h3>📚 Questions Existantes</h3>
+                    <div id="questionsList">Chargement...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let adminToken = localStorage.getItem('adminToken');
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showQuestionSection();
+            updateDateInfo();
+        });
+        
+        // Toggle admin section
+        function toggleAdmin() {
+            const adminSection = document.getElementById('adminSection');
+            const questionSection = document.getElementById('questionSection');
+            
+            if (adminSection.style.display === 'block') {
+                adminSection.style.display = 'none';
+                questionSection.style.display = 'block';
+            } else {
+                showAdminSection();
+            }
+        }
+        
+        // Update date info
+        function updateDateInfo() {
+            const today = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('dateInfo').textContent = 
+                `Aujourd'hui, nous sommes le ${today.toLocaleDateString('fr-FR', options)}`;
+        }
+        
+        function showQuestionSection() {
+            document.getElementById('questionSection').style.display = 'block';
+            document.getElementById('adminSection').style.display = 'none';
+            loadTodayQuestion();
+            loadStats();
+        }
+        
+        function showAdminSection() {
+            document.getElementById('questionSection').style.display = 'none';
+            document.getElementById('adminSection').style.display = 'block';
+            
+            if (adminToken) {
+                showAdminDashboard();
+            } else {
+                showAdminLogin();
+            }
+        }
+        
+        function showAdminLogin() {
+            document.getElementById('adminLogin').style.display = 'block';
+            document.getElementById('adminDashboard').style.display = 'none';
+        }
+        
+        function showAdminDashboard() {
+            document.getElementById('adminLogin').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'block';
+            loadQuestions();
+        }
+
+        async function loadTodayQuestion() {
+            try {
+                // Check if already answered
+                const answeredResponse = await fetch('/api/question/answered');
+                const answeredData = await answeredResponse.json();
+                
+                // Get today's question
+                const questionResponse = await fetch('/api/question/today');
+                
+                if (!questionResponse.ok) {
+                    throw new Error('Aucune question pour aujourd\'hui');
+                }
+                
+                const questionData = await questionResponse.json();
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('questionContent').style.display = 'block';
+                document.getElementById('questionText').textContent = questionData.question;
+                
+                updateAttemptsDisplay(answeredData.attempts);
+                
+                if (answeredData.finished) {
+                    if (answeredData.is_correct) {
+                        showMessage('Bravo ! Vous avez déjà trouvé la bonne réponse aujourd\'hui !', 'success');
+                    } else {
+                        showMessage('Vous avez épuisé vos tentatives pour aujourd\'hui. Revenez demain !', 'error');
+                    }
+                    document.getElementById('answerForm').style.display = 'none';
+                } else if (answeredData.attempts > 0) {
+                    showMessage(`Vous avez déjà fait ${answeredData.attempts} tentative(s). Il vous reste ${3 - answeredData.attempts} essai(s).`, 'info');
+                }
+                
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('questionContent').style.display = 'block';
+                showMessage('Erreur: ' + error.message, 'error');
+                document.getElementById('answerForm').style.display = 'none';
+            }
+        }
+        
+        async function submitAnswer() {
+            const answer = document.getElementById('answerInput').value.trim();
+            
+            if (!answer) {
+                showMessage('Veuillez saisir une réponse', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/question/answer', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ answer })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error);
+                }
+                
+                updateAttemptsDisplay(data.attempts);
+                
+                if (data.correct) {
+                    showMessage('Félicitations ! Bonne réponse !', 'success');
+                    document.getElementById('answerForm').style.display = 'none';
+                    showSuccessMedia(data.success_type, data.success_content);
+                } else if (data.finished) {
+                    showMessage(data.message, 'error');
+                    document.getElementById('answerForm').style.display = 'none';
+                } else {
+                    showMessage(data.message, 'info');
+                    document.getElementById('answerInput').value = '';
+                }
+                
+                // Reload stats
+                loadStats();
+                
+            } catch (error) {
+                showMessage('Erreur: ' + error.message, 'error');
+            }
+        }
+        
+        function showSuccessMedia(type, content) {
+            const mediaContainer = document.getElementById('mediaContent');
+            
+            if (type === 'audio') {
+                mediaContainer.innerHTML = `<audio controls autoplay><source src="${content}" type="audio/mpeg">Votre navigateur ne supporte pas l'audio.</audio>`;
+            } else if (type === 'video') {
+                mediaContainer.innerHTML = `<video controls autoplay width="400"><source src="${content}" type="video/mp4">Votre navigateur ne supporte pas la vidéo.</video>`;
+            } else {
+                mediaContainer.innerHTML = `<div class="message success">${content}</div>`;
+            }
+        }
+        
+        async function quitQuestion() {
+            if (confirm('Êtes-vous sûr de vouloir abandonner ? Vous ne pourrez plus répondre aujourd\'hui.')) {
+                try {
+                    await fetch('/api/question/finished', {
+                        method: 'POST'
+                    });
+                    
+                    showMessage('Question abandonnée. Revenez demain !', 'info');
+                    document.getElementById('answerForm').style.display = 'none';
+                    
+                } catch (error) {
+                    showMessage('Erreur lors de l\'abandon', 'error');
+                }
+            }
+        }
+        
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats/today');
+                const stats = await response.json();
+                
+                document.getElementById('statsContent').innerHTML = `
+                    <strong>${stats.unique_users}</strong> participants aujourd'hui<br>
+                    <strong>${stats.correct_answers}</strong> bonnes réponses sur <strong>${stats.total_attempts}</strong> tentatives<br>
+                    Taux de réussite: <strong>${stats.success_rate}%</strong>
+                `;
+                
+            } catch (error) {
+                document.getElementById('statsContent').textContent = 'Erreur de chargement des statistiques';
+            }
+        }
+        
+        function updateAttemptsDisplay(attempts) {
+            document.getElementById('attempts').textContent = attempts > 0 ? `Tentatives: ${attempts}/3` : '';
+        }
+        
+        function showMessage(text, type) {
+            const container = document.getElementById('messageContainer');
+            container.innerHTML = `<div class="message ${type}">${text}</div>`;
+        }
+        
+        // Admin functions
+        async function adminLogin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    adminToken = data.token;
+                    localStorage.setItem('adminToken', adminToken);
+                    document.getElementById('adminUser').textContent = data.username;
+                    showAdminDashboard();
+                    document.getElementById('loginMessage').innerHTML = '';
+                } else {
+                    document.getElementById('loginMessage').innerHTML = `<div class="message error">${data.error}</div>`;
+                }
+                
+            } catch (error) {
+                document.getElementById('loginMessage').innerHTML = `<div class="message error">Erreur de connexion</div>`;
+            }
+        }
+        
+        function adminLogout() {
+            adminToken = null;
+            localStorage.removeItem('adminToken');
+            showAdminLogin();
+        }
+        
+        async function loadQuestions() {
+            try {
+                const response = await fetch('/api/admin/questions', {
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Erreur de chargement');
+                }
+                
+                const questions = await response.json();
+                
+                const questionsHtml = questions.map(q => `
+                    <div class="question-item">
+                        <div class="question-item-info">
+                            <div class="question-item-date">${q.date}</div>
+                            <div class="question-item-text">${q.question}</div>
+                            <div class="question-item-answer">Réponse: ${q.correct_answer}</div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteQuestion(${q.id})">Supprimer</button>
+                    </div>
+                `).join('');
+                
+                document.getElementById('questionsList').innerHTML = questionsHtml || '<p>Aucune question trouvée</p>';
+                
+            } catch (error) {
+                document.getElementById('questionsList').innerHTML = '<p>Erreur de chargement des questions</p>';
+            }
+        }
+        
+        async function addQuestion(event) {
+            event.preventDefault();
+            
+            const questionData = {
+                date: document.getElementById('questionDate').value,
+                question: document.getElementById('questionInput').value,
+                correct_answer: document.getElementById('correctAnswer').value,
+                success_type: document.getElementById('successType').value,
+                success_content: document.getElementById('successContent').value
+            };
+            
+            // Debug: log the data being sent
+            console.log('Données envoyées:', questionData);
+            
+            try {
+                const response = await fetch('/api/admin/questions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${adminToken}`
+                    },
+                    body: JSON.stringify(questionData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('adminMessage').innerHTML = `<div class="message success">${data.message}</div>`;
+                    document.getElementById('addQuestionForm').reset();
+                    loadQuestions();
+                } else {
+                    document.getElementById('adminMessage').innerHTML = `<div class="message error">${data.error}</div>`;
+                }
+                
+            } catch (error) {
+                document.getElementById('adminMessage').innerHTML = `<div class="message error">Erreur lors de l'ajout</div>`;
+            }
+        }
+        
+        async function deleteQuestion(id) {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer cette question ?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/admin/questions/${id}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': `Bearer ${adminToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    loadQuestions();
+                } else {
+                    const data = await response.json();
+                    alert('Erreur: ' + data.error);
+                }
+                
+            } catch (error) {
+                alert('Erreur lors de la suppression');
+            }
+        }
+        
+        async function changePassword(event) {
+            event.preventDefault();
+            
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            
+            try {
+                const response = await fetch('/api/admin/change-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${adminToken}`
+                    },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('passwordMessage').innerHTML = `<div class="message success">${data.message}</div>`;
+                    document.getElementById('changePasswordForm').reset();
+                } else {
+                    document.getElementById('passwordMessage').innerHTML = `<div class="message error">${data.error}</div>`;
+                }
+                
+            } catch (error) {
+                document.getElementById('passwordMessage').innerHTML = `<div class="message error">Erreur lors du changement</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -15,6 +15,21 @@ return [
         '/_profiler/phpinfo' => [[['_route' => '_profiler_phpinfo', '_controller' => 'web_profiler.controller.profiler::phpinfoAction'], null, null, null, false, false, null]],
         '/_profiler/xdebug' => [[['_route' => '_profiler_xdebug', '_controller' => 'web_profiler.controller.profiler::xdebugAction'], null, null, null, false, false, null]],
         '/_profiler/open' => [[['_route' => '_profiler_open_file', '_controller' => 'web_profiler.controller.profiler::openAction'], null, null, null, false, false, null]],
+        '/admin' => [[['_route' => 'app_admin_index', '_controller' => 'App\\Controller\\AdminController::index'], null, null, null, true, false, null]],
+        '/admin/api/questions' => [
+            [['_route' => 'api_admin_questions_list', '_controller' => 'App\\Controller\\AdminController::getQuestions'], null, ['GET' => 0], null, false, false, null],
+            [['_route' => 'api_admin_questions_create', '_controller' => 'App\\Controller\\AdminController::createQuestion'], null, ['POST' => 0], null, false, false, null],
+        ],
+        '/admin/api/change-password' => [[['_route' => 'api_admin_change_password', '_controller' => 'App\\Controller\\AdminController::changePassword'], null, ['POST' => 0], null, false, false, null]],
+        '/admin/api/create-admin' => [[['_route' => 'api_create_admin', '_controller' => 'App\\Controller\\AdminController::createAdmin'], null, ['POST' => 0], null, false, false, null]],
+        '/' => [[['_route' => 'app_question_index', '_controller' => 'App\\Controller\\QuestionController::index'], null, null, null, false, false, null]],
+        '/api/question/today' => [[['_route' => 'api_question_today', '_controller' => 'App\\Controller\\QuestionController::getTodayQuestion'], null, ['GET' => 0], null, false, false, null]],
+        '/api/question/answered' => [[['_route' => 'api_question_answered', '_controller' => 'App\\Controller\\QuestionController::hasAnswered'], null, ['GET' => 0], null, false, false, null]],
+        '/api/question/answer' => [[['_route' => 'api_question_answer', '_controller' => 'App\\Controller\\QuestionController::submitAnswer'], null, ['POST' => 0], null, false, false, null]],
+        '/api/question/finished' => [[['_route' => 'api_question_finished', '_controller' => 'App\\Controller\\QuestionController::markFinished'], null, ['POST' => 0], null, false, false, null]],
+        '/api/stats/today' => [[['_route' => 'api_stats_today', '_controller' => 'App\\Controller\\QuestionController::getTodayStats'], null, ['GET' => 0], null, false, false, null]],
+        '/admin/login' => [[['_route' => 'app_login', '_controller' => 'App\\Controller\\SecurityController::login'], null, null, null, false, false, null]],
+        '/admin/logout' => [[['_route' => 'app_logout', '_controller' => 'App\\Controller\\SecurityController::logout'], null, null, null, false, false, null]],
     ],
     [ // $regexpList
         0 => '{^(?'
@@ -36,6 +51,12 @@ return [
                         .')'
                     .')'
                 .')'
+                .'|/admin/api/(?'
+                    .'|questions/([^/]++)(?'
+                        .'|(*:237)'
+                    .')'
+                    .'|stats/([^/]++)(*:260)'
+                .')'
             .')/?$}sDu',
     ],
     [ // $dynamicRoutes
@@ -46,8 +67,13 @@ return [
         148 => [[['_route' => '_profiler_router', '_controller' => 'web_profiler.controller.router::panelAction'], ['token'], null, null, false, false, null]],
         168 => [[['_route' => '_profiler_exception', '_controller' => 'web_profiler.controller.exception_panel::body'], ['token'], null, null, false, false, null]],
         181 => [[['_route' => '_profiler_exception_css', '_controller' => 'web_profiler.controller.exception_panel::stylesheet'], ['token'], null, null, false, false, null]],
-        191 => [
-            [['_route' => '_profiler', '_controller' => 'web_profiler.controller.profiler::panelAction'], ['token'], null, null, false, true, null],
+        191 => [[['_route' => '_profiler', '_controller' => 'web_profiler.controller.profiler::panelAction'], ['token'], null, null, false, true, null]],
+        237 => [
+            [['_route' => 'api_admin_questions_update', '_controller' => 'App\\Controller\\AdminController::updateQuestion'], ['id'], ['PUT' => 0], null, false, true, null],
+            [['_route' => 'api_admin_questions_delete', '_controller' => 'App\\Controller\\AdminController::deleteQuestion'], ['id'], ['DELETE' => 0], null, false, true, null],
+        ],
+        260 => [
+            [['_route' => 'api_admin_stats_date', '_controller' => 'App\\Controller\\AdminController::getStatsForDate'], ['date'], ['GET' => 0], null, false, true, null],
             [null, null, null, null, false, false, 0],
         ],
     ],

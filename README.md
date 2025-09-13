@@ -20,9 +20,10 @@ Une application web interactive qui propose une question par jour avec système 
 ## 🚀 Installation et Configuration
 
 ### Prérequis
-- PHP 8.2 ou supérieur
-- Composer
-- Extension PHP SQLite (généralement incluse)
+- **PHP 8.2** ou supérieur
+- **Composer** (gestionnaire de dépendances PHP)
+- **Extension PHP SQLite** (généralement incluse)
+- **Serveur web** (Apache/Nginx) ou serveur de développement PHP intégré
 
 ### Installation
 
